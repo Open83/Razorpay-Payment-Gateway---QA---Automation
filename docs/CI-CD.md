@@ -281,5 +281,4 @@ tangential change.
   `docs/PHASE-3.3.1-DEFECT-REMEDIATION-REPORT.md`.
 - No scheduled/nightly Razorpay integration run exists yet (explicitly out of scope for
   this phase).
-- The workflow has not yet been executed on GitHub Actions itself (would require a push;
-  see the Final Report for why this phase stops short of that).
+- The workflow has since run on GitHub Actions: see the Actions tab and the badge in the README for the current status.
