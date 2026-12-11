@@ -1,3 +1,5 @@
+[![Playwright CI](https://github.com/Open83/Razorpay-Payment-Gateway---QA---Automation/actions/workflows/playwright.yml/badge.svg)](https://github.com/Open83/Razorpay-Payment-Gateway---QA---Automation/actions/workflows/playwright.yml)
+
 # Razorpay Payment Gateway — QA & Automation
 
 A QA engineering portfolio project: a minimal Razorpay-integrated payment demo, built
@@ -65,7 +67,7 @@ No other runtime dependencies are used (`dotenv` for environment loading is the 
 
 | Category | Count | Runs in CI? |
 |---|---|---|
-| CI-safe | **34** | ✅ Automatically, on every push/PR |
+| CI-safe | **34** | ✅ Automatically, on every push/PR and weekly |
 | Razorpay-live (`SIG-001`, `REPLAY-001`, `UI-002`) | **3** | ❌ Manual only |
 
 The 3 Razorpay-live tests are **intentionally excluded** from GitHub Actions:
@@ -153,7 +155,10 @@ i.e., not something this application's code caused). See
 
 GitHub Actions workflow: [`.github/workflows/playwright.yml`](.github/workflows/playwright.yml)
 
-- Triggers on `push` and `pull_request` to `main`
+- Triggers on `push` and `pull_request` to `main`, manually (`workflow_dispatch`), and on a
+  weekly schedule (Mondays 06:00 UTC)
+- Playwright retries are 0 in CI: a test must pass on its first attempt, so flakiness is
+  not hidden by automatic re-runs
 - Node.js 24, `npm ci` (requires the committed `package-lock.json`)
 - Installs Chromium only (not Firefox/WebKit — the API/webhook tests don't render a page,
   and UI coverage was already validated on Chromium)

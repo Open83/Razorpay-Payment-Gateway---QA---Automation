@@ -51,6 +51,9 @@ written in Phase 4.1 and remain accurate — nothing about the actual run contra
 
 - `push` to `main`
 - `pull_request` targeting `main`
+- `workflow_dispatch` (manual run from the Actions tab)
+- `schedule`: weekly, Mondays 06:00 UTC (`cron: '0 6 * * 1'`). This runs the same CI-safe
+  suite as every other trigger, not the `@razorpay-live` tests.
 
 ## 2. Runner / Node version
 
@@ -108,7 +111,7 @@ A separate, **manual-only** npm script exists for these:
 npm run test:razorpay
 ```
 This is intentionally **not** wired into the GitHub Actions workflow. Per Phase 4.1 scope,
-scheduled/nightly gateway testing is not implemented yet — running this suite is a
+scheduled/nightly *live gateway* testing is not implemented (the weekly schedule runs only the CI-safe suite) — running this suite is a
 deliberate, local, controlled action a developer takes with their own real `.env`
 credentials.
 
@@ -143,8 +146,9 @@ to the repository/environment for the manual `test:razorpay` path, they must sta
 `playwright.config.js` was already CI-aware before this phase and was **not restructured**:
 - `forbidOnly: !!process.env.CI` — an accidentally-committed `.only()` fails CI instead of
   silently narrowing the run.
-- `retries: process.env.CI ? 2 : 0` — tolerates transient flakiness in CI only; local runs
-  fail fast.
+- `retries: 0` — retries are off everywhere, CI included. (Originally `process.env.CI ? 2 : 0`;
+  changed so a test that only passes on a second attempt fails CI instead of being hidden.
+  The workflow passes no `--retries` flag.)
 - `workers: process.env.CI ? 1 : undefined` — single worker in CI, both for determinism
   against the shared SQLite file and to keep CI resource usage modest.
 - `webServer: { command: 'node src/app.js', reuseExistingServer: !process.env.CI, ... }` —
@@ -277,5 +281,4 @@ tangential change.
   `docs/PHASE-3.3.1-DEFECT-REMEDIATION-REPORT.md`.
 - No scheduled/nightly Razorpay integration run exists yet (explicitly out of scope for
   this phase).
-- The workflow has not yet been executed on GitHub Actions itself (would require a push;
-  see the Final Report for why this phase stops short of that).
+- The workflow has since run on GitHub Actions: see the Actions tab and the badge in the README for the current status.

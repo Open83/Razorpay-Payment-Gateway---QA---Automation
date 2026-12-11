@@ -4,7 +4,9 @@ export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : 0,
+  // Retries are 0 everywhere, including CI: a test that only passes on a retry
+  // is a flaky test, and retries would hide that in the CI result.
+  retries: 0,
   workers: process.env.CI ? 1 : undefined,
   reporter: [
     ['html'],
